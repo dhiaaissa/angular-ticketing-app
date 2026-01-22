@@ -1,0 +1,9 @@
+{
+    "title": "Test Ticket",
+    "description": "This is a test description longer than ten characters",
+    "priority": "Medium",
+    "status": "Open",
+    "userId": "319353ca-85c2-47ae-a118-08de58e8d1c7",
+    "categoryId": "e2d3600f-38b4-4302-427e-08de58e95e59",
+    "departmentId": "ba464eb1-cd9f-41a0-cc93-08de58e8fc03"
+}
