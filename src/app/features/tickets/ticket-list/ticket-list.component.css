@@ -1,0 +1,248 @@
+.page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    margin: 0.5rem 0 0;
+    font-size: 1rem;
+}
+
+.header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.5rem;
+}
+
+.table-card {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modern-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+}
+
+.modern-table th {
+    padding: 1.25rem 1.5rem;
+    text-align: left;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+}
+
+.modern-table td {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    transition: transform 0.2s ease;
+}
+
+.modern-table tr {
+    transition: background 0.2s ease;
+    animation: slide-up 0.4s ease forwards;
+    opacity: 0;
+}
+
+.modern-table tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.modern-table tr:last-child td {
+    border-bottom: none;
+}
+
+.id-cell {
+    font-family: monospace;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.ticket-title {
+    font-weight: 600;
+    color: var(--text-main);
+    font-size: 1rem;
+}
+
+.ticket-category {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+}
+
+.badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-open {
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+}
+
+.status-inprogress {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+}
+
+.status-resolved {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+}
+
+.status-closed {
+    background: rgba(148, 163, 184, 0.15);
+    color: #94a3b8;
+}
+
+.priority-label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.priority-label::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.priority-low::before {
+    background: var(--success);
+    box-shadow: 0 0 8px var(--success);
+}
+
+.priority-medium::before {
+    background: var(--warning);
+    box-shadow: 0 0 8px var(--warning);
+}
+
+.priority-high::before {
+    background: var(--error);
+    box-shadow: 0 0 8px var(--error);
+}
+
+.priority-urgent::before {
+    background: #ff00ff;
+    box-shadow: 0 0 8px #ff00ff;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    background: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+}
+
+.user-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.text-right {
+    text-align: right !important;
+}
+
+.btn-icon {
+    padding: 0.6rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    transition: all 0.2s ease;
+}
+
+.btn-icon:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.shadow-glow {
+    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
+}
+
+.no-data-cell {
+    padding: 4rem !important;
+}
+
+.no-data-content {
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.no-data-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+    filter: grayscale(1);
+    opacity: 0.5;
+}
+
+@keyframes slide-up {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.animate-in {
+    animation: slide-up 0.6s ease forwards;
+}

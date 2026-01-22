@@ -1,0 +1,66 @@
+<div class="container animate-in">
+    <div class="header-actions">
+        <div>
+            <h2 class="page-title">Support Tickets</h2>
+            <p class="subtitle text-muted">Manage and track IT support tickets</p>
+        </div>
+        <button class="btn btn-primary shadow-glow" (click)="onCreateTicket()">
+            <span class="icon">+</span> New Ticket
+        </button>
+    </div>
+
+    <div class="table-card glass blur-load">
+        <table class="modern-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Requestor</th>
+                    <th>Created</th>
+                    <th class="text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let ticket of tickets$ | async; let i = index" [style.animation-delay]="i * 0.05 + 's'">
+                    <td class="id-cell">#{{ ticket.id }}</td>
+                    <td class="title-cell">
+                        <div class="ticket-title">{{ ticket.title }}</div>
+                        <div class="ticket-category">{{ ticket.category?.name || 'Uncategorized' }}</div>
+                    </td>
+                    <td>
+                        <span class="badge" [ngClass]="'status-' + getStatusClass(ticket.status)">
+                            {{ ticket.status | ticketStatus }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="priority-label" [ngClass]="'priority-' + getPriorityClass(ticket.priority)">
+                            {{ ticket.priority | ticketPriority }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="user-info">
+                            <div class="user-avatar">{{ (ticket.user?.firstName || ticket.user?.username || 'U')[0] }}</div>
+                            <div class="user-name">{{ ticket.user?.firstName || ticket.user?.username }} {{ ticket.user?.lastName || '' }}</div>
+                        </div>
+                    </td>
+                    <td class="date-cell">{{ ticket.createdAt | date:'MMM d, y' }}</td>
+                    <td class="text-right">
+                        <a [routerLink]="['/tickets', ticket.id]" class="btn-icon" title="View Details">
+                            <span class="icon">↗️</span>
+                        </a>
+                    </td>
+                </tr>
+                <tr *ngIf="(tickets$ | async)?.length === 0">
+                    <td colspan="7" class="no-data-cell">
+                        <div class="no-data-content">
+                            <span class="no-data-icon">📋</span>
+                            <p>No tickets found</p>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
